@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -43,14 +46,12 @@ jobs:
           & $iscc "installer.iss"
         shell: pwsh
 
-      - name: Upload ServTV-Setup.exe
-        uses: actions/upload-artifact@v4
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: ServTV-Windows-Setup
-          path: dist/ServTV-Setup.exe
-
-      - name: Upload ServTV-Windows-Portable.zip
-        uses: actions/upload-artifact@v4
-        with:
-          name: ServTV-Windows-Portable
-          path: dist/ServTV-Windows-Portable.zip
+          tag_name: v2.1
+          name: ServTV Windows v2.1
+          make_latest: true
+          files: |
+            dist/ServTV-Setup.exe
+            dist/ServTV-Windows-Portable.zip

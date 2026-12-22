@@ -1,0 +1,186 @@
+<Window x:Class="ServTV.PlayerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vlc="clr-namespace:LibVLCSharp.WPF;assembly=LibVLCSharp.WPF"
+        Title="ServTV Player"
+        Width="1240"
+        Height="720"
+        MinWidth="760"
+        MinHeight="460"
+        WindowStartupLocation="CenterOwner"
+        Background="#000000"
+        FlowDirection="RightToLeft"
+        Icon="pack://application:,,,/app.ico"
+        KeyDown="Window_KeyDown"
+        Closing="Window_Closing">
+
+    <Grid Background="#000000">
+        <vlc:VideoView x:Name="VideoView">
+            <Grid x:Name="OverlayRoot"
+                  Background="Transparent"
+                  MouseMove="OverlayRoot_MouseMove"
+                  MouseLeftButtonDown="OverlayRoot_MouseLeftButtonDown">
+
+                <Border x:Name="TopHud"
+                        VerticalAlignment="Top"
+                        Padding="22,16">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#E6020604" Offset="0" />
+                            <GradientStop Color="#00020604" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <DockPanel LastChildFill="True">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                            <Button x:Name="CloseBtn"
+                                    Content="✕ إغلاق"
+                                    Style="{StaticResource HudButtonStyle}"
+                                    Click="CloseBtn_Click"
+                                    Margin="0,0,8,0" />
+                            <Button x:Name="FullscreenBtn"
+                                    Content="⛶ ملء الشاشة"
+                                    Style="{StaticResource HudButtonStyle}"
+                                    Click="FullscreenBtn_Click" />
+                        </StackPanel>
+
+                        <StackPanel VerticalAlignment="Center" Margin="14,0">
+                            <TextBlock x:Name="TitleText"
+                                       Text="ServTV"
+                                       Foreground="#F5F7F6"
+                                       FontSize="19"
+                                       FontWeight="Bold"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="StatusText"
+                                       Text="جاري تحميل البث بأعلى جودة..."
+                                       Foreground="#F0C455"
+                                       FontSize="12"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border x:Name="BufferingBadge"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="#CC051E15"
+                        BorderBrush="#88F0C455"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Padding="22,12"
+                        Visibility="Visible">
+                    <TextBlock x:Name="BufferingText"
+                               Text="⏳ جاري تشغيل الفيديو..."
+                               Foreground="#F0C455"
+                               FontSize="16"
+                               FontWeight="Bold" />
+                </Border>
+
+                <Border x:Name="BottomHud"
+                        VerticalAlignment="Bottom"
+                        Padding="22,14,22,18">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                            <GradientStop Color="#F2020604" Offset="0" />
+                            <GradientStop Color="#00020604" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <StackPanel>
+                        <Grid x:Name="SeekRow" Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock x:Name="CurrentTimeText"
+                                       Grid.Column="0"
+                                       Text="00:00"
+                                       Foreground="#F5F7F6"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,10,0" />
+
+                            <Slider x:Name="SeekSlider"
+                                    Grid.Column="1"
+                                    FlowDirection="LeftToRight"
+                                    Minimum="0"
+                                    Maximum="1000"
+                                    Value="0"
+                                    VerticalAlignment="Center"
+                                    PreviewMouseLeftButtonDown="SeekSlider_PreviewMouseDown"
+                                    PreviewMouseLeftButtonUp="SeekSlider_PreviewMouseUp" />
+
+                            <TextBlock x:Name="TotalTimeText"
+                                       Grid.Column="2"
+                                       Text="00:00"
+                                       Foreground="#94A3B8"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="10,0,0,0" />
+                        </Grid>
+
+                        <DockPanel LastChildFill="False">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                <Button x:Name="PlayPauseBtn"
+                                        Content="⏸ إيقاف"
+                                        Style="{StaticResource PlayButtonStyle}"
+                                        Click="PlayPauseBtn_Click"
+                                        Margin="0,0,8,0" />
+                                <Button x:Name="RewindBtn"
+                                        Content="⏪ 10ث"
+                                        Style="{StaticResource HudButtonStyle}"
+                                        Click="RewindBtn_Click"
+                                        Margin="0,0,6,0" />
+                                <Button x:Name="ForwardBtn"
+                                        Content="10ث ⏩"
+                                        Style="{StaticResource HudButtonStyle}"
+                                        Click="ForwardBtn_Click"
+                                        Margin="0,0,12,0" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                <Button x:Name="AudioBtn"
+                                        Content="🔊 الصوت"
+                                        Style="{StaticResource HudButtonStyle}"
+                                        Click="AudioBtn_Click"
+                                        Margin="0,0,6,0" />
+                                <Button x:Name="SubtitleBtn"
+                                        Content="💬 الترجمة"
+                                        Style="{StaticResource HudButtonStyle}"
+                                        Click="SubtitleBtn_Click"
+                                        Margin="0,0,6,0" />
+                                <Button x:Name="AspectBtn"
+                                        Content="📐 أصلي"
+                                        Style="{StaticResource HudButtonStyle}"
+                                        Click="AspectBtn_Click"
+                                        Margin="0,0,6,0" />
+                                <Button x:Name="SpeedBtn"
+                                        Content="1.0x"
+                                        Style="{StaticResource HudButtonStyle}"
+                                        Click="SpeedBtn_Click"
+                                        Margin="0,0,12,0" />
+
+                                <TextBlock Text="🔈"
+                                           Foreground="#F0C455"
+                                           FontSize="15"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,6,0" />
+                                <Slider x:Name="VolumeSlider"
+                                        FlowDirection="LeftToRight"
+                                        Width="95"
+                                        Minimum="0"
+                                        Maximum="100"
+                                        Value="100"
+                                        VerticalAlignment="Center"
+                                        ValueChanged="VolumeSlider_ValueChanged" />
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </vlc:VideoView>
+    </Grid>
+</Window>

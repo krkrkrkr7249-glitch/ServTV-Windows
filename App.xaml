@@ -1,0 +1,49 @@
+<Application x:Class="ServTV.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <Style x:Key="HudButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#CC081610" />
+            <Setter Property="Foreground" Value="#F5F7F6" />
+            <Setter Property="BorderBrush" Value="#66F0C455" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E6059669" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FFF0C455" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PlayButtonStyle" TargetType="Button" BasedOn="{StaticResource HudButtonStyle}">
+            <Setter Property="Background" Value="#FF10B981" />
+            <Setter Property="Foreground" Value="#FF020604" />
+            <Setter Property="BorderBrush" Value="#FFF0C455" />
+            <Setter Property="Padding" Value="18,8" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+    </Application.Resources>
+</Application>

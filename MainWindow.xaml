@@ -1,0 +1,34 @@
+<Window x:Class="ServTV.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="ServTV — متجر سيرف"
+        Width="1360"
+        Height="840"
+        MinWidth="960"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#020604"
+        FlowDirection="RightToLeft"
+        Icon="pack://application:,,,/app.ico">
+    <Grid Background="#020604">
+        <wv2:WebView2 x:Name="WebView" />
+
+        <Grid x:Name="SplashOverlay"
+              Background="#020604"
+              Visibility="Visible">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="ServTV"
+                           Foreground="#F0C455"
+                           FontSize="42"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="متجر سيرف • جاري تجهيز المشغّل والواجهة..."
+                           Foreground="#94A3B8"
+                           FontSize="15"
+                           Margin="0,10,0,0"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

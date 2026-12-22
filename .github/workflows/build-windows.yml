@@ -1,0 +1,56 @@
+name: Build ServTV Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore ServTV.csproj
+
+      - name: Publish ServTV (win-x64 self-contained with LibVLC)
+        run: dotnet publish ServTV.csproj -c Release -r win-x64 --self-contained true -o publish
+
+      - name: Copy App Icon to publish folder
+        run: Copy-Item -Path "app.ico" -Destination "publish\app.ico" -Force
+        shell: pwsh
+
+      - name: Create Portable ZIP
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path "publish\*" -DestinationPath "dist\ServTV-Windows-Portable.zip" -Force
+        shell: pwsh
+
+      - name: Build ServTV-Setup.exe Installer (Inno Setup)
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "installer.iss"
+        shell: pwsh
+
+      - name: Upload ServTV-Setup.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: ServTV-Windows-Setup
+          path: dist/ServTV-Setup.exe
+
+      - name: Upload ServTV-Windows-Portable.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: ServTV-Windows-Portable
+          path: dist/ServTV-Windows-Portable.zip
